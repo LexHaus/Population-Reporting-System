@@ -44,7 +44,8 @@ The project follows GitFlow with
 
 ## Verified assessment evidence
 
-**32 requirements of 32 have been implemented and verified, which is 100%.**
+**32 report commands are implemented. Current screenshot evidence covers 31 of 32 requirements (96.875%).**
+US25 is marked No in the evidence table until its screenshot is refreshed. The report now keeps the raw totals and marks derived counts and percentages `N/A` where recorded city population exceeds total population. The old screenshot is retained only as historical evidence. The [current build artifacts](https://github.com/LexHaus/Population-Reporting-System/actions/workflows/build.yml) include the output from the corrected report.
 This refers to the 32 functional report requirements, not the overall coursework
 mark or completion of every submission task.
 
@@ -88,7 +89,7 @@ commands, provenance, logs and checksums.
 | US22 | Top N capitals in a region | Yes | <a href="reports/final-evidence/screenshots/US22.jpg"><img src="reports/final-evidence/screenshots/US22.jpg" width="300" alt="US22 verified report output"></a> · [Full output](reports/final-evidence/raw/US22.txt) |
 | US23 | Population inside/outside cities by continent | Yes | <a href="reports/final-evidence/screenshots/US23.jpg"><img src="reports/final-evidence/screenshots/US23.jpg" width="300" alt="US23 verified report output"></a> · [Full output](reports/final-evidence/raw/US23.txt) |
 | US24 | Population inside/outside cities by region | Yes | <a href="reports/final-evidence/screenshots/US24.jpg"><img src="reports/final-evidence/screenshots/US24.jpg" width="300" alt="US24 verified report output"></a> · [Full output](reports/final-evidence/raw/US24.txt) |
-| US25 | Population inside/outside cities by country | Yes | <a href="reports/final-evidence/screenshots/US25.jpg"><img src="reports/final-evidence/screenshots/US25.jpg" width="300" alt="US25 verified report output"></a> · [Full output](reports/final-evidence/raw/US25.txt) |
+| US25 | Population inside/outside cities by country | No | Current screenshot pending. [Historical screenshot (before the data warning)](reports/final-evidence/screenshots/US25.jpg) |
 | US26 | World population | Yes | <a href="reports/final-evidence/screenshots/US26.jpg"><img src="reports/final-evidence/screenshots/US26.jpg" width="300" alt="US26 verified report output"></a> · [Full output](reports/final-evidence/raw/US26.txt) |
 | US27 | Continent population | Yes | <a href="reports/final-evidence/screenshots/US27.jpg"><img src="reports/final-evidence/screenshots/US27.jpg" width="300" alt="US27 verified report output"></a> · [Full output](reports/final-evidence/raw/US27.txt) |
 | US28 | Region population | Yes | <a href="reports/final-evidence/screenshots/US28.jpg"><img src="reports/final-evidence/screenshots/US28.jpg" width="300" alt="US28 verified report output"></a> · [Full output](reports/final-evidence/raw/US28.txt) |
@@ -97,7 +98,7 @@ commands, provenance, logs and checksums.
 | US31 | City population | Yes | <a href="reports/final-evidence/screenshots/US31.jpg"><img src="reports/final-evidence/screenshots/US31.jpg" width="300" alt="US31 verified report output"></a> · [Full output](reports/final-evidence/raw/US31.txt) |
 | US32 | Language speakers and world percentages | Yes | <a href="reports/final-evidence/screenshots/US32.jpg"><img src="reports/final-evidence/screenshots/US32.jpg" width="300" alt="US32 verified report output"></a> · [Full output](reports/final-evidence/raw/US32.txt) |
 
-The assessed `master` release still needs to be prepared from the verified work.
+Check the build and release links above for the current assessed `master` state.
 These screenshots do not establish that Moodle submission, contribution records,
 or the other Part 2 checklist items are complete.
 
