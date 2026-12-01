@@ -60,7 +60,12 @@ class PopulationReportsIntegrationTest {
                         long total=0;
                         for (var row:table.rows()) {
                             long population=Long.parseLong(row.get(1));
-                            assertEquals(population,Long.parseLong(row.get(2))+Long.parseLong(row.get(4)));
+                            long inCities=Long.parseLong(row.get(2));
+                            if (inCities > population) {
+                                assertEquals(List.of("N/A","N/A","N/A"),row.subList(3,6));
+                            } else {
+                                assertEquals(population,inCities+Long.parseLong(row.get(4)));
+                            }
                             total+=population;
                         }
                         assertEquals(6078749450L,total,"Each grouping must preserve World total");
@@ -139,6 +144,19 @@ class PopulationReportsIntegrationTest {
                 connection.setCatalog(original);
                 admin.execute("DROP DATABASE "+schema);
             }
+        }
+    }
+
+    @Test void countryBreakdownFlagsInconsistentCityTotals() throws Exception {
+        var request=new ReportRequest(25,Map.of());
+        try (var connection=connect()) {
+            var table=PopulationReports.fetch(connection,request);
+            assertTrue(table.rows().contains(List.of("Singapore","3567000","4017733","N/A","N/A","N/A")));
+            var output=new java.io.ByteArrayOutputStream();
+            try (var stream=new java.io.PrintStream(output)) {
+                PopulationReports.print(table,request,stream);
+            }
+            assertTrue(output.toString().contains("Data warning:"));
         }
     }
 
