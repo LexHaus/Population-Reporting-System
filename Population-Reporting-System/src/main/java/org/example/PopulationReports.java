@@ -106,11 +106,21 @@ public final class PopulationReports {
                             value = new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).toPlainString();
                         row.add(value);
                     }
+                    if (isBreakdown(request) && new BigDecimal(row.get(2)).compareTo(new BigDecimal(row.get(1))) > 0) {
+                        // Preserve the source totals, but do not present impossible derived values.
+                        row.set(3, "N/A");
+                        row.set(4, "N/A");
+                        row.set(5, "N/A");
+                    }
                     rows.add(row);
                 }
                 return new Table(headings, rows);
             }
         }
+    }
+
+    private static boolean isBreakdown(ReportRequest request) {
+        return request.number() >= 23 && request.number() <= 25;
     }
 
     public static void print(Table table, ReportRequest request, PrintStream out) {
@@ -119,5 +129,8 @@ public final class PopulationReports {
         for (var row : table.rows()) out.println(String.join("\t", row));
         out.println("Rows: " + table.rows().size());
         if (table.rows().isEmpty()) out.println("No matching records.");
+        if (isBreakdown(request) && table.rows().stream().anyMatch(row -> "N/A".equals(row.get(4)))) {
+            out.println("Data warning: where recorded city population exceeds total population, derived counts and percentages are unavailable.");
+        }
     }
 }
